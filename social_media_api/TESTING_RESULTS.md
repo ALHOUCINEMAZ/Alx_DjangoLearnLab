@@ -26,8 +26,8 @@ December 8, 2024
 ✓ `test_user_creation` - Verifies user can be created with username, email, and password  
 ✓ `test_user_has_bio_field` - Confirms bio field exists and can be set  
 ✓ `test_user_has_profile_picture_field` - Confirms profile_picture field exists  
-✓ `test_user_has_following_field` - Verifies following (followers-related) ManyToMany field  
-✓ `test_following_is_not_symmetrical` - Confirms symmetrical=False behavior  
+✓ `test_user_has_followers_field` - Verifies followers ManyToMany field  
+✓ `test_followers_is_not_symmetrical` - Confirms symmetrical=False behavior  
 ✓ `test_user_str_representation` - Tests __str__ method returns username  
 
 **Status:** All Passing ✓
@@ -169,7 +169,7 @@ No security issues detected.
 
 All tests are passing successfully, demonstrating that:
 
-1. **Custom User Model** is correctly implemented with all required fields (bio, profile_picture, following)
+1. **Custom User Model** is correctly implemented with all required fields (bio, profile_picture, followers)
 2. **Post and Comment Models** have all required fields and relationships
 3. **CRUD Operations** work correctly for both posts and comments
 4. **Permissions** are properly enforced (only authors can edit/delete their content)

@@ -17,14 +17,14 @@ Complete implementation of a Social Media API with custom user authentication, p
 class User(AbstractUser):
     bio = models.TextField(blank=True, null=True)
     profile_picture = models.ImageField(upload_to='profile_pics/', blank=True, null=True)
-    following = models.ManyToManyField('self', blank=True, related_name='followed_by', symmetrical=False)
+    followers = models.ManyToManyField('self', blank=True, related_name='following', symmetrical=False)
 ```
 
 **Verification:**
 - ✅ Extends AbstractUser
 - ✅ Bio field implemented
 - ✅ Profile_picture field implemented
-- ✅ Following field (ManyToMany, symmetrical=False) implemented
+- ✅ Followers field (ManyToMany, symmetrical=False) implemented
 - ✅ 6 tests passing
 - ✅ Properly configured as AUTH_USER_MODEL
 

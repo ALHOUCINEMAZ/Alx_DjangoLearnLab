@@ -30,27 +30,27 @@ class CustomUserModelTest(TestCase):
         """Test that user model has profile_picture field"""
         self.assertIsNone(self.user.profile_picture.name)
         
-    def test_user_has_following_field(self):
-        """Test that user model has following (followers-related) field"""
+    def test_user_has_followers_field(self):
+        """Test that user model has followers field"""
         other_user = User.objects.create_user(
             username='otheruser',
             password='testpass123'
         )
-        self.user.following.add(other_user)
-        self.assertEqual(self.user.following.count(), 1)
-        self.assertIn(other_user, self.user.following.all())
+        self.user.followers.add(other_user)
+        self.assertEqual(self.user.followers.count(), 1)
+        self.assertIn(other_user, self.user.followers.all())
         
-    def test_following_is_not_symmetrical(self):
-        """Test that following relationship is not symmetrical"""
+    def test_followers_is_not_symmetrical(self):
+        """Test that followers relationship is not symmetrical"""
         other_user = User.objects.create_user(
             username='otheruser',
             password='testpass123'
         )
-        self.user.following.add(other_user)
-        # If user follows other_user, other_user should not automatically follow user
-        self.assertNotIn(self.user, other_user.following.all())
-        # But user should be in other_user's followers (followed_by)
-        self.assertIn(self.user, other_user.followed_by.all())
+        # If other_user is in user's followers, user should not be in other_user's followers
+        self.user.followers.add(other_user)
+        self.assertNotIn(self.user, other_user.followers.all())
+        # But user should be in other_user's following (related_name)
+        self.assertIn(self.user, other_user.following.all())
         
     def test_user_str_representation(self):
         """Test user string representation"""

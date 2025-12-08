@@ -432,7 +432,7 @@ Requested resource does not exist.
 - Additional fields:
   - `bio`: Text (optional)
   - `profile_picture`: Image (optional)
-  - `following`: ManyToMany to User (not symmetrical)
+  - `followers`: ManyToMany to User (not symmetrical)
 
 ---
 

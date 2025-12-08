@@ -38,6 +38,7 @@ class FeedView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     
     def get(self, request):
+        # Get users that the current user is following (via related_name)
         followed_users = request.user.following.all()
         posts = Post.objects.filter(Q(author__in=followed_users) | Q(author=request.user)).order_by('-created_at')
         serializer = PostSerializer(posts, many=True)

@@ -6,8 +6,8 @@ A comprehensive social media API built with Django REST Framework featuring user
 
 ### Custom User Model
 - Extended from Django's `AbstractUser`
-- Additional fields: `bio`, `profile_picture`, `following` (ManyToMany relationship)
-- Non-symmetrical follow system (users can follow others without automatic reciprocation)
+- Additional fields: `bio`, `profile_picture`, `followers` (ManyToMany relationship)
+- Non-symmetrical follow system (users can have followers without automatic reciprocation)
 
 ### Posts & Comments
 - Full CRUD operations for posts and comments
@@ -138,7 +138,7 @@ See [API_DOCUMENTATION.md](API_DOCUMENTATION.md) for detailed endpoint documenta
 ```
 social_media_api/
 ├── accounts/               # Custom user model and authentication
-│   ├── models.py          # User model with bio, profile_picture, following
+│   ├── models.py          # User model with bio, profile_picture, followers
 │   ├── serializers.py     # User serializers
 │   ├── views.py           # Authentication views
 │   ├── urls.py            # Auth URL routing
@@ -170,7 +170,7 @@ social_media_api/
 class User(AbstractUser):
     bio = TextField(blank=True, null=True)
     profile_picture = ImageField(upload_to='profile_pics/', blank=True, null=True)
-    following = ManyToManyField('self', blank=True, related_name='followed_by', symmetrical=False)
+    followers = ManyToManyField('self', blank=True, related_name='following', symmetrical=False)
 ```
 
 ### Post
