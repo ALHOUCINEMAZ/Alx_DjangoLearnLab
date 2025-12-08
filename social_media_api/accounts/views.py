@@ -47,8 +47,8 @@ class FollowUserView(generics.GenericAPIView):
         if user_to_follow == request.user:
             return Response({'error': 'You cannot follow yourself.'}, status=status.HTTP_400_BAD_REQUEST)
         
-        # Add the user to the 'following' list
-        request.user.following.add(user_to_follow)
+        # Add current user to the followed user's followers list
+        user_to_follow.followers.add(request.user)
         return Response({'message': f'You are now following {user_to_follow.username}.'}, status=status.HTTP_200_OK)
 
 # Unfollow user view
@@ -64,8 +64,8 @@ class UnfollowUserView(generics.GenericAPIView):
         if user_to_unfollow == request.user:
             return Response({'error': 'You cannot unfollow yourself.'}, status=status.HTTP_400_BAD_REQUEST)
         
-        # Remove the user from the 'following' list
-        request.user.following.remove(user_to_unfollow)
+        # Remove current user from the unfollowed user's followers list
+        user_to_unfollow.followers.remove(request.user)
         return Response({'message': f'You have unfollowed {user_to_unfollow.username}.'}, status=status.HTTP_200_OK)
 
 dummy = CustomUser.objects.all()  # Dummy line to avoid unused import warning

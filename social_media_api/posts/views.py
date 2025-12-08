@@ -16,7 +16,7 @@ from django.contrib.contenttypes.models import ContentType
 class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly, IsAuthorOrReadOnly]
     filter_backends = [filters.OrderingFilter, filters.SearchFilter]
     search_fields = ['title', 'content']
     ordering_fields = ['created_at', 'title']
@@ -28,7 +28,7 @@ class PostViewSet(viewsets.ModelViewSet):
 class CommentViewSet(viewsets.ModelViewSet):
     queryset = Comment.objects.all()
     serializer_class = CommentSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly, IsAuthorOrReadOnly]
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)  
@@ -38,6 +38,7 @@ class FeedView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     
     def get(self, request):
+        # Get users that the current user is following (via related_name)
         followed_users = request.user.following.all()
         posts = Post.objects.filter(Q(author__in=followed_users) | Q(author=request.user)).order_by('-created_at')
         serializer = PostSerializer(posts, many=True)
@@ -85,6 +86,3 @@ class UnlikePostView(APIView):
             return Response({"detail": "You haven't liked this post."}, status=status.HTTP_400_BAD_REQUEST)
 
         return Response({"detail": "Post unliked successfully!"}, status=status.HTTP_200_OK)
-    
-dummy = generics.get_object_or_404(Post, pk=pk)           
-                     
